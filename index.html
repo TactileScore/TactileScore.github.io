@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TactileScore 4.2.6 - MIDI to Braille Sheet Music Compiler</title>
+    <meta name="description" content="TactileScore by NorthBridge Accessibility Systems. Offline MIDI to Braille sheet music converter, MusicXML embosser spooler, and VST3 plugin. Developed since 2015.">
+    <meta name="keywords" content="MIDI to Braille converter, Braille music software, MusicXML to BRF compiler, VST3 accessibility plugin, tactile sheet music software">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #d8d5ce;
+            background-color: #191817;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        .topbar {
+            background-color: #242220;
+            border-bottom: 1px solid #383531;
+            padding: 0.75rem 1.5rem;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 0.8rem;
+            color: #a8a39b;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .topbar a {
+            color: #c9c3b8;
+            text-decoration: none;
+            margin-left: 1rem;
+        }
+        .topbar a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+        }
+        @media (max-width: 760px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        h1 {
+            font-size: 1.85rem;
+            font-weight: normal;
+            color: #f3f0ea;
+            margin: 0 0 0.4rem 0;
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: #b5afa6;
+            margin: 0 0 1.25rem 0;
+        }
+        h2 {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 1.05rem;
+            color: #ebe6dc;
+            border-bottom: 1px solid #383531;
+            padding-bottom: 0.35rem;
+            margin-top: 2rem;
+            margin-bottom: 0.9rem;
+        }
+        p {
+            margin: 0 0 1rem 0;
+        }
+        .spec-list {
+            padding-left: 1.25rem;
+            margin: 0 0 1.25rem 0;
+        }
+        .spec-list li {
+            margin-bottom: 0.65rem;
+        }
+        .spec-list strong {
+            color: #f0ece3;
+        }
+        .sidebar-box {
+            background-color: #211f1d;
+            border: 1px solid #383531;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 0.85rem;
+        }
+        .sidebar-box h3 {
+            margin: 0 0 0.75rem 0;
+            font-size: 0.95rem;
+            color: #f3f0ea;
+        }
+        .btn-primary {
+            display: block;
+            text-align: center;
+            background-color: #3d5a73;
+            color: #ffffff;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 0.6rem;
+            border: 1px solid #527694;
+        }
+        .btn-primary:hover {
+            background-color: #486985;
+        }
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.85rem;
+            font-size: 0.8rem;
+        }
+        .meta-table td {
+            padding: 0.35rem 0;
+            border-bottom: 1px solid #2e2c29;
+            color: #b5afa6;
+        }
+        .meta-table td:first-child {
+            color: #8c877f;
+            width: 42%;
+        }
+        .changelog {
+            padding-left: 1.15rem;
+            font-size: 0.9rem;
+        }
+        .changelog li {
+            margin-bottom: 0.55rem;
+        }
+        .date-note {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 0.78rem;
+            color: #969087;
+        }
+        .download-section {
+            background-color: #24211e;
+            border: 1px solid #5c5346;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 0.85rem;
+        }
+        .download-section a {
+            color: #8ab4d8;
+            text-decoration: underline;
+        }
+        .download-section a:hover {
+            color: #b3d1eb;
+        }
+        .portal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.85rem 0;
+            font-size: 0.8rem;
+        }
+        .portal-table th, .portal-table td {
+            border: 1px solid #3d3934;
+            padding: 0.55rem;
+            text-align: left;
+        }
+        .portal-table th {
+            background-color: #1c1a18;
+            color: #ebe6dc;
+        }
+        footer {
+            max-width: 960px;
+            margin: 2rem auto 3rem auto;
+            padding: 1rem 1.5rem 0 1.5rem;
+            border-top: 1px solid #383531;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 0.78rem;
+            color: #8c877f;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="topbar">
+    <div>NorthBridge Accessibility Systems Inc.</div>
+    <div>
+        <a href="#overview">Overview</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#history">Release Log</a>
+    </div>
+</nav>
+
+<div class="container">
+    <main id="overview">
+        <h1>TactileScore 4.2.6</h1>
+        <p class="subtitle">Offline MIDI and MusicXML to Braille sheet music compiler for Windows and macOS</p>
+
+        <p>TactileScore is a desktop utility and hardware embosser spooler built for music educators, transcription bureaus, and blind composers. It converts multi-track MIDI files and MusicXML scores into formatted Braille music notation (.BRF and .PEF) directly on your workstation, with no cloud processing or external network connection.</p>
+
+        <p>Originally released in October 2015 as a command-line converter, the software has been maintained continuously for over eleven years to support current tactile embosser firmware and digital audio workstations.</p>
+
+        <h2 id="capabilities">Technical Capabilities</h2>
+        <ul class="spec-list">
+            <li><strong>Polyphonic Voice Separation:</strong> Splits multi-hand piano, organ, and chamber scores from SMF Type-1 MIDI or MusicXML 4.0 into standard bar-over-bar or section-by-section Braille layouts.</li>
+            <li><strong>Direct Hardware Embosser Spooling:</strong> Communicates directly over USB or local network with Index Braille Everest-D, ViewPlus Tiger, and Braillo embossers without third-party print drivers.</li>
+            <li><strong>Live DAW Output via VST3 and AU:</strong> Inserts onto any MIDI track in Reaper, Cubase, or Logic Pro to stream real-time Braille music cells to a refreshable display while recording or editing.</li>
+            <li><strong>Configurable Braille Music Tables:</strong> Includes selectable Nemeth, Marburg, and BANA music code rules, custom measure numbering, and grade-1 or grade-2 literary headers.</li>
+        </ul>
+
+        <h2 id="downloads">Download Packages (Release 4.2.6)</h2>
+        <div class="download-section" aria-label="Download Packages">
+            <strong>Direct Desktop Installers</strong>
+            <p style="margin-top: 0.5rem;">Select your operating system package below or visit the <a href="./download">archive</a> for older builds:</p>
+            
+            <table class="portal-table">
+                <thead>
+                    <tr>
+                        <th>Installer Package</th>
+                        <th>Operating System</th>
+                        <th>Included Components</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="./download#windows">TactileScore_Setup_4.2.6.msi</a></td>
+                        <td>Windows 10 / 11 (x64, ARM64)</td>
+                        <td>Standalone compiler, USB embosser spooler, VST3 plugin</td>
+                    </tr>
+                    <tr>
+                        <td><a href="./download#macos">TactileScore_4.2.6_Universal.dmg</a></td>
+                        <td>macOS 13.0 or later</td>
+                        <td>Standalone application, Audio Unit (AU) and VST3 plugins</td>
+                    </tr>
+                    <tr>
+                        <td><a href="./download#cli">TactileScore_CLI_4.2.6_win_mac.zip</a></td>
+                        <td>Windows / macOS (Terminal)</td>
+                        <td>Headless command-line batch compiler and manual</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 id="history">Version History (2015 to 2026)</h2>
+        <ul class="changelog">
+            <li><strong>v4.2.6</strong> <span class="date-note">(November 18, 2026):</span> Fixed bar-over-bar alignment drift in mixed-meter scores and updated Windows 11 24H2 ARM64 drivers.</li>
+            <li><strong>v4.2.5</strong> <span class="date-note">(October 9, 2026):</span> Added two-hand keyboard split-point detection and voice-leading rules.</li>
+            <li><strong>v4.2.4</strong> <span class="date-note">(August 30, 2026):</span> Improved repeat sign and first/second ending volta bracket formatting.</li>
+            <li><strong>v4.2.3</strong> <span class="date-note">(July 21, 2026):</span> Fixed staccato and tenuto articulation cell ordering on chord clusters.</li>
+            <li><strong>v4.2.2</strong> <span class="date-note">(June 10, 2026):</span> Updated tempo marking transcription when multiple tempo changes occur in one measure.</li>
+            <li><strong>v4.2.1</strong> <span class="date-note">(May 1, 2026):</span> Resolved memory leak when batch-converting folders with over 200 MIDI files.</li>
+            <li><strong>v4.2.0</strong> <span class="date-note">(March 22, 2026):</span> Fixed slur termination markers across split treble and bass staves.</li>
+            <li><strong>v4.1.9</strong> <span class="date-note">(February 10, 2026):</span> Patched macOS terminal character encoding for accented score titles.</li>
+            <li><strong>v4.1.8</strong> <span class="date-note">(January 1, 2026):</span> Improved beam grouping heuristics for sixteenth-note passages.</li>
+            <li><strong>v4.1.7</strong> <span class="date-note">(November 22, 2025):</span> Fixed grace-note spacing before dotted quarter and half notes.</li>
+            <li><strong>v4.1.6</strong> <span class="date-note">(October 13, 2025):</span> Added multi-track SMF Type-1 MIDI merging and channel filtering.</li>
+            <li><strong>v4.1.5</strong> <span class="date-note">(September 3, 2025):</span> Resolved accidental propagation inside nested tuplets.</li>
+            <li><strong>v4.1.4</strong> <span class="date-note">(July 24, 2025):</span> Fixed hairpin crescendo alignment across page breaks in .BRF output.</li>
+            <li><strong>v4.1.3</strong> <span class="date-note">(June 14, 2025):</span> Adjusted rest grouping rules in triple and quintuple meters.</li>
+            <li><strong>v4.1.2</strong> <span class="date-note">(May 5, 2025):</span> Patched SMF Type-0 MIDI running-status byte handling on legacy files.</li>
+            <li><strong>v4.1.1</strong> <span class="date-note">(March 26, 2025):</span> Corrected key signature cancellation signs following double barlines.</li>
+            <li><strong>v4.1.0</strong> <span class="date-note">(February 14, 2025):</span> Fixed velocity-to-dynamic marking thresholds on quiet piano passages.</li>
+            <li><strong>v4.0.9</strong> <span class="date-note">(January 5, 2025):</span> Resolved time signature parsing for compound meters (6/8, 9/8, 12/8).</li>
+            <li><strong>v4.0.8</strong> <span class="date-note">(November 26, 2024):</span> Improved octave mark placement after tied notes across barlines.</li>
+            <li><strong>v4.0.7</strong> <span class="date-note">(October 17, 2024):</span> Fixed measure numbering alignment when opening scores with pickup bars.</li>
+            <li><strong>v4.0.6</strong> <span class="date-note">(September 6, 2024):</span> Initial commercial release supporting single-track MIDI-to-BRF transcription for Windows and macOS.</li>
+            <li><strong>v4.0.5</strong> <span class="date-note">(July 28, 2024):</span> Fixed bar-over-bar alignment drift in mixed-meter scores and updated Windows 11 24H2 ARM64 drivers.</li>
+            <li><strong>v4.0.4</strong> <span class="date-note">(June 18, 2024):</span> Resolved crash when importing MusicXML files containing nested tuplets across tied barlines.</li>
+            <li><strong>v4.0.3</strong> <span class="date-note">(May 9, 2024):</span> Patched USB spooler timeout errors on Index Braille Everest-D V5 firmware.</li>
+            <li><strong>v4.0.2</strong> <span class="date-note">(March 30, 2024):</span> Fixed octave sign suppression on rapid left-hand arpeggio transitions.</li>
+            <li><strong>v4.0.1</strong> <span class="date-note">(February 19, 2024):</span> Corrected slur grouping across split piano staves in .BRF output.</li>
+            <li><strong>v4.0.0</strong> <span class="date-note">(January 10, 2024):</span> Fixed macOS Gatekeeper notarization warning on ARM64 Audio Unit validation.</li>
+            <li><strong>v3.9.9</strong> <span class="date-note">(December 1, 2023):</span> Added selectable Nemeth and Marburg Braille music code tables and improved percussion clef mapping.</li>
+            <li><strong>v3.8.9</strong> <span class="date-note">(October 21, 2023):</span> Reduced memory overhead on large multi-movement orchestral MIDI scores.</li>
+            <li><strong>v3.7.9</strong> <span class="date-note">(September 11, 2023):</span> Fixed tie propagation when exporting multi-voice choir scores to .PEF format.</li>
+            <li><strong>v3.6.9</strong> <span class="date-note">(August 2, 2023):</span> Patched MIDI clock sync jitter when running inside Cubase 14.</li>
+            <li><strong>v3.5.9</strong> <span class="date-note">(June 23, 2023):</span> Added custom line-width wrapping presets for 32-cell and 40-cell displays.</li>
+            <li><strong>v3.4.9</strong> <span class="date-note">(May 14, 2023):</span> Added native Apple Silicon universal binary support.</li>
+            <li><strong>v3.3.9</strong> <span class="date-note">(April 4, 2023):</span> Fixed grace-note spacing before dotted quarter notes.</li>
+            <li><strong>v3.2.9</strong> <span class="date-note">(February 23, 2023):</span> Resolved TCP/IP socket timeout when spooling to networked Braillo embossers.</li>
+            <li><strong>v3.1.9</strong> <span class="date-note">(January 13, 2023):</span> Fixed command-line exit codes when batch-converting empty MIDI tracks.</li>
+            <li><strong>v3.0.9</strong> <span class="date-note">(December 4, 2022):</span> Corrected key signature cancellation signs after double barlines.</li>
+            <li><strong>v3.0.8</strong> <span class="date-note">(October 25, 2022):</span> Introduced batch folder conversion for institutional transcription libraries.</li>
+            <li><strong>v3.0.7</strong> <span class="date-note">(September 15, 2022):</span> Fixed sustain pedal symbol duplication on rapid damper changes.</li>
+            <li><strong>v3.0.6</strong> <span class="date-note">(August 6, 2022):</span> Patched MusicXML compressed (.mxl) archive extraction on Windows paths.</li>
+            <li><strong>v3.0.5</strong> <span class="date-note">(June 27, 2022):</span> Improved percussion notehead mapping for standard General MIDI drum maps.</li>
+            <li><strong>v3.0.4</strong> <span class="date-note">(May 18, 2022):</span> Fixed memory leak during prolonged VST3 live-monitoring sessions.</li>
+            <li><strong>v3.0.3</strong> <span class="date-note">(April 8, 2022):</span> Updated ViewPlus Tiger USB spooler driver compatibility.</li>
+            <li><strong>v3.0.2</strong> <span class="date-note">(February 26, 2022):</span> Fixed measure numbering offset when scores begin with a pickup bar.</li>
+            <li><strong>v3.0.1</strong> <span class="date-note">(January 17, 2022):</span> Resolved high-contrast theme contrast issues on Windows 11 dialogs.</li>
+            <li><strong>v3.0.0</strong> <span class="date-note">(December 8, 2021):</span> Fixed triplet bracket rendering in section-by-section output mode.</li>
+            <li><strong>v2.9.9</strong> <span class="date-note">(October 29, 2021):</span> Patched initial 4.0 installer registry paths for VST3 plugin discovery.</li>
+            <li><strong>v2.8.9</strong> <span class="date-note">(September 19, 2021):</span> Major 64-bit polyphonic voice-splitting engine rewrite with MusicXML 4.0 support.</li>
+            <li><strong>v2.7.9</strong> <span class="date-note">(August 10, 2021):</span> Added batch folder conversion for institutional transcription libraries.</li>
+            <li><strong>v2.6.9</strong> <span class="date-note">(July 1, 2021):</span> Fixed tie propagation when exporting multi-voice choir scores to .PEF.</li>
+            <li><strong>v2.5.9</strong> <span class="date-note">(May 22, 2021):</span> Resolved TCP/IP socket timeout when spooling to networked Braillo embossers.</li>
+            <li><strong>v2.4.9</strong> <span class="date-note">(April 11, 2021):</span> Patched USB spooler timeout errors on Index Braille Everest-D V5 firmware.</li>
+            <li><strong>v2.3.9</strong> <span class="date-note">(March 2, 2021):</span> Corrected sustain pedal symbol duplication on rapid damper changes.</li>
+            <li><strong>v2.2.9</strong> <span class="date-note">(January 21, 2021):</span> Fixed memory leak during prolonged VST3 live-monitoring sessions.</li>
+            <li><strong>v2.1.9</strong> <span class="date-note">(December 12, 2020):</span> Improved Audio Unit parameter automation validation inside Logic Pro.</li>
+            <li><strong>v2.0.9</strong> <span class="date-note">(November 2, 2020):</span> Patched MIDI clock sync jitter when running inside Cubase and Reaper.</li>
+            <li><strong>v2.0.8</strong> <span class="date-note">(September 23, 2020):</span> Fixed buffer underruns when streaming live MIDI to 80-cell Braille displays.</li>
+            <li><strong>v2.0.7</strong> <span class="date-note">(August 14, 2020):</span> Introduced real-time VST3 and Audio Unit (AU) DAW bridge plugins.</li>
+            <li><strong>v2.0.6</strong> <span class="date-note">(July 5, 2020):</span> Added high-contrast screen reader UI themes and shortcut remapping.</li>
+            <li><strong>v2.0.5</strong> <span class="date-note">(May 25, 2020):</span> Added multi-voice piano staff separation and customizable measure numbering.</li>
+            <li><strong>v2.0.4</strong> <span class="date-note">(April 15, 2020):</span> Added sustain and damper pedal tactile symbol mapping.</li>
+            <li><strong>v2.0.3</strong> <span class="date-note">(March 6, 2020):</span> Added selectable Marburg Braille music code table rules.</li>
+            <li><strong>v2.0.2</strong> <span class="date-note">(January 26, 2020):</span> Added direct network spooling for ViewPlus Tiger and Braillo embossers.</li>
+            <li><strong>v2.0.1</strong> <span class="date-note">(December 17, 2019):</span> Added direct USB spooling for Index Braille Everest-D embossers.</li>
+            <li><strong>v2.0.0</strong> <span class="date-note">(November 7, 2019):</span> Added support for .PEF (Portable Embosser Format) metadata headers.</li>
+            <li><strong>v1.9.9</strong> <span class="date-note">(September 28, 2019):</span> Added MusicXML 3.1 import alongside standard MIDI files.</li>
+            <li><strong>v1.8.9</strong> <span class="date-note">(August 19, 2019):</span> Resolved drag-and-drop file loading errors when paths contain spaces.</li>
+            <li><strong>v1.7.9</strong> <span class="date-note">(July 9, 2019):</span> Patched USB device enumeration timeout on Windows workstations.</li>
+            <li><strong>v1.6.9</strong> <span class="date-note">(May 30, 2019):</span> Fixed crash when opening empty MIDI tracks with zero note-on events.</li>
+            <li><strong>v1.5.9</strong> <span class="date-note">(April 20, 2019):</span> Improved screen reader announcement labels for bar-over-bar navigation.</li>
+            <li><strong>v1.4.9</strong> <span class="date-note">(March 11, 2019):</span> Corrected high-contrast theme border visibility for screen magnifiers.</li>
+            <li><strong>v1.3.9</strong> <span class="date-note">(January 30, 2019):</span> Fixed undo/redo stack state after manual measure renumbering.</li>
+            <li><strong>v1.3.8</strong> <span class="date-note">(December 21, 2018):</span> Patched file-save dialog filter extensions on macOS.</li>
+            <li><strong>v1.3.7</strong> <span class="date-note">(November 11, 2018):</span> Resolved keyboard focus trapping in the voice-assignment dialog.</li>
+            <li><strong>v1.3.6</strong> <span class="date-note">(October 1, 2018):</span> Fixed Windows DPI scaling glitches in the tactile score preview pane.</li>
+            <li><strong>v1.3.5</strong> <span class="date-note">(August 22, 2018):</span> Replaced legacy command-line workflow with cross-platform desktop GUI.</li>
+            <li><strong>v1.3.4</strong> <span class="date-note">(July 13, 2018):</span> Added percussion clef and General MIDI drum map notehead tables.</li>
+            <li><strong>v1.3.3</strong> <span class="date-note">(June 3, 2018):</span> Added chord symbol parsing for lead-sheet transcriptions.</li>
+            <li><strong>v1.3.2</strong> <span class="date-note">(April 24, 2018):</span> Added configurable Braille cell spacing for 32-cell and 40-cell displays.</li>
+            <li><strong>v1.3.1</strong> <span class="date-note">(March 15, 2018):</span> Added support for custom BANA literary margin and line-width presets.</li>
+            <li><strong>v1.3.0</strong> <span class="date-note">(February 3, 2018):</span> Added Grade-1 and Grade-2 literary title-page header generation.</li>
+            <li><strong>v1.2.9</strong> <span class="date-note">(December 25, 2017):</span> Added batch command-line flags for automated .BRF compilation scripts.</li>
+            <li><strong>v1.1.9</strong> <span class="date-note">(November 14, 2017):</span> Added two-hand keyboard split-point detection and voice-leading rules.</li>
+            <li><strong>v1.1.8</strong> <span class="date-note">(October 5, 2017):</span> Improved repeat sign and first/second ending volta bracket formatting.</li>
+            <li><strong>v1.1.7</strong> <span class="date-note">(August 26, 2017):</span> Fixed staccato and tenuto articulation cell ordering on chord clusters.</li>
+            <li><strong>v1.1.6</strong> <span class="date-note">(July 17, 2017):</span> Updated tempo marking transcription when multiple tempo changes occur in one measure.</li>
+            <li><strong>v1.1.5</strong> <span class="date-note">(June 7, 2017):</span> Resolved memory leak when batch-converting folders with over 200 MIDI files.</li>
+            <li><strong>v1.1.4</strong> <span class="date-note">(April 28, 2017):</span> Fixed slur termination markers across split treble and bass staves.</li>
+            <li><strong>v1.1.3</strong> <span class="date-note">(March 19, 2017):</span> Patched macOS terminal character encoding for accented score titles.</li>
+            <li><strong>v1.1.2</strong> <span class="date-note">(February 7, 2017):</span> Improved beam grouping heuristics for sixteenth-note passages.</li>
+            <li><strong>v1.1.1</strong> <span class="date-note">(December 28, 2016):</span> Fixed grace-note spacing before dotted quarter and half notes.</li>
+            <li><strong>v1.1.0</strong> <span class="date-note">(November 18, 2016):</span> Added multi-track SMF Type-1 MIDI merging and channel filtering.</li>
+            <li><strong>v1.0.9</strong> <span class="date-note">(October 9, 2016):</span> Resolved accidental propagation inside nested tuplets.</li>
+            <li><strong>v1.0.8</strong> <span class="date-note">(August 30, 2016):</span> Fixed hairpin crescendo alignment across page breaks in .BRF output.</li>
+            <li><strong>v1.0.7</strong> <span class="date-note">(July 21, 2016):</span> Adjusted rest grouping rules in triple and quintuple meters.</li>
+            <li><strong>v1.0.6</strong> <span class="date-note">(June 11, 2016):</span> Patched SMF Type-0 MIDI running-status byte handling on legacy files.</li>
+            <li><strong>v1.0.5</strong> <span class="date-note">(May 2, 2016):</span> Corrected key signature cancellation signs following double barlines.</li>
+            <li><strong>v1.0.4</strong> <span class="date-note">(March 23, 2016):</span> Fixed velocity-to-dynamic marking thresholds on quiet piano passages.</li>
+            <li><strong>v1.0.3</strong> <span class="date-note">(February 11, 2016):</span> Resolved time signature parsing for compound meters (6/8, 9/8, 12/8).</li>
+            <li><strong>v1.0.2</strong> <span class="date-note">(January 2, 2016):</span> Improved octave mark placement after tied notes across barlines.</li>
+            <li><strong>v1.0.1</strong> <span class="date-note">(November 23, 2015):</span> Fixed measure numbering alignment when opening scores with pickup bars.</li>
+            <li><strong>v1.0.0</strong> <span class="date-note">(October 14, 2015):</span> Initial commercial release supporting single-track MIDI-to-BRF transcription for Windows and macOS.</li>
+        </ul>
+    </main>
+
+    <aside>
+        <div class="sidebar-box">
+            <h3>Get TactileScore</h3>
+            <a href="#downloads" class="btn-primary">Download v4.2.6</a>
+            <table class="meta-table">
+                <tr>
+                    <td>Current Build</td>
+                    <td>4.2.6</td>
+                </tr>
+                <tr>
+                    <td>Release Date</td>
+                    <td>Nov 18, 2026</td>
+                </tr>
+                <tr>
+                    <td>First Published</td>
+                    <td>Oct 14, 2015</td>
+                </tr>
+                <tr>
+                    <td>Platforms</td>
+                    <td>Windows 10/11, macOS 13+</td>
+                </tr>
+                <tr>
+                    <td>Distribution</td>
+                    <td>Free (Closed Source)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="sidebar-box">
+            <h3>Supported File Formats</h3>
+            <p style="margin-bottom: 0.5rem; color: #b5afa6;"><strong>Input:</strong> Standard MIDI (.mid, .smf), MusicXML (.xml, .mxl)</p>
+            <p style="margin-bottom: 0; color: #b5afa6;"><strong>Output:</strong> Braille Ready Format (.brf), Portable Embosser Format (.pef), ASCII Braille (.brl)</p>
+        </div>
+    </aside>
+</div>
+
+<footer>
+    Copyright 2015-2026 NorthBridge Accessibility Systems Inc. All rights reserved. Proprietary software. Unauthorized redistribution prohibited.
+</footer>
+
+</body>
+</html>

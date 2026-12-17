@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Download Portal - TactileScore 4.2.6</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            background-color: #191817;
+            color: #d8d5ce;
+            margin: 0;
+            padding: 1.5rem;
+            line-height: 1.55;
+        }
+        .header-bar {
+            border-bottom: 2px solid #4a453e;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 0.85rem;
+        }
+        a {
+            color: #8ab4d8;
+        }
+        .chaotic-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+        .box-a {
+            width: 310px;
+            background: #22201e;
+            border: 1px solid #3f3b36;
+            padding: 1rem;
+            font-size: 0.88rem;
+        }
+        .box-b {
+            flex: 1 1 420px;
+            background: #1f1d1b;
+            border: 1px dashed #595249;
+            padding: 1.25rem;
+            margin-top: 1.75rem;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 0.82rem;
+        }
+        .box-c {
+            width: 100%;
+            background: #25221f;
+            border-top: 2px solid #524b42;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            columns: 2;
+            font-size: 0.86rem;
+        }
+        .pkg-block {
+            padding: 0.75rem;
+            margin-bottom: 0.85rem;
+            background: #262320;
+            border: 1px solid #3d3934;
+            scroll-margin-top: 1.5rem;
+        }
+        .pkg-block:target {
+            border-color: #8ab4d8;
+            background: #2b2926;
+        }
+        .nested-note {
+            background: #2d2925;
+            border: 1px solid #4d463e;
+            padding: 0.75rem;
+            margin: 0.75rem 0;
+            font-size: 0.8rem;
+            scroll-margin-top: 1.5rem;
+        }
+        .nested-note:target {
+            border-color: #8ab4d8;
+        }
+        h1 {
+            font-size: 1.4rem;
+            font-weight: normal;
+            margin: 0 0 0.5rem 0;
+            color: #f3f0ea;
+        }
+        h2 {
+            font-size: 1rem;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            color: #e6e0d5;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body id="top">
+
+<div class="header-bar">
+    NorthBridge Download Portal /downloads/tactilescore-4.2.6/ &nbsp;|&nbsp; <a href="./">Return to Product Overview</a>
+</div>
+
+<h1>TactileScore 4.2.6 Architecture and Package Manifest</h1>
+<p>This page hosts technical documentation, module descriptions, and mirror routing tables for TactileScore 4.2.6 (Windows x64, Windows ARM64, and macOS Universal).</p>
+
+<div class="chaotic-wrap">
+    <div class="box-a">
+        <h2>Core Quantizer Modules</h2>
+        <p>TactileScore separates incoming SMF Type-1 MIDI tracks and MusicXML 4.0 measures into deterministic Braille music cells. Voice-splitting heuristics assign treble and bass staves automatically before applying key signature cancellations and octave marks.</p>
+        <div class="nested-note">
+            <strong>Embosser Spooler Subsystem:</strong> Direct hardware communication supports Index Braille Everest-D V5, ViewPlus Tiger, and Braillo units via local USB or TCP/IP print queues without intermediate rasterization.
+        </div>
+        <p>For package selection, return to the <a href="./#downloads">main download table</a>.</p>
+    </div>
+
+    <div class="box-b">
+        <h2>Mirror Routing and Package Descriptions</h2>
+        <p>Inspect component contents and target architecture notes for build 4.2.6 (compiled November 18, 2026):</p>
+
+        <div id="windows" class="pkg-block">
+            <strong>Windows Desktop Installer (TactileScore_Setup_4.2.6.msi)</strong>
+            <p style="margin: 0.4rem 0 0 0;">Bundles the 64-bit standalone graphical score compiler for Windows 10 and Windows 11 (x64 and ARM64), native USB embosser drivers, and the VST3 DAW bridge plugin for Reaper and Cubase.</p>
+        </div>
+
+        <div id="macos" class="pkg-block">
+            <strong>macOS Universal Bundle (TactileScore_4.2.6_Universal.dmg)</strong>
+            <p style="margin: 0.4rem 0 0 0;">Contains the native Apple Silicon and Intel desktop application for macOS 13.0 or later alongside Audio Unit (AU) and VST3 plugins for Logic Pro.</p>
+        </div>
+
+        <div id="cli" class="pkg-block">
+            <strong>Command-Line Utility (TactileScore_CLI_4.2.6_win_mac.zip)</strong>
+            <p style="margin: 0.4rem 0 0 0;">Provides headless batch conversion from .mid and .xml directories into .brf, .pef, and .brl output files for Windows and macOS terminals.</p>
+        </div>
+    </div>
+
+    <div class="box-c">
+        <h2>Supported Braille Code Tables and DAW Integration</h2>
+        <p>TactileScore Pro implements full BANA, Nemeth, and Marburg music notation rules, including nested tuplets, grace notes, sustain and damper pedal markings, percussion clefs, and customizable measure numbering.</p>
+        <p>When loaded as a VST3 or Audio Unit insert on a MIDI instrument track, the plugin streams live tactile cells to refreshable Braille displays with sub-2ms buffer latency, allowing blind composers to proofread polyphonic passages during recording sessions.</p>
+        <p>All legacy builds from v1.0.0 (October 14, 2015) through v4.2.6 (November 18, 2026) maintain backward compatibility with existing .BRF and .PEF transcription templates. See <a href="./#history">Version History</a> for full release notes.</p>
+    </div>
+</div>
+
+</body>
+</html>
